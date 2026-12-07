@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap&subset=vietnamese" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=8">
   </head>
   <body>
     <header class="topbar">
@@ -17,19 +17,19 @@
         <span><strong>TIN HỌC 12</strong><small>KHÔNG GIAN HỌC TẬP SỐ</small></span>
       </a>
       <div class="topbar-actions">
-        <span class="lesson-label"><span class="live-dot"></span> BÀI 23 · 45 PHÚT</span>
+        <span class="lesson-label"><span class="live-dot"></span> <span id="lesson-label-text">BÀI 23 · 45 PHÚT</span></span>
         <button class="button button-quiet" id="change-student" type="button" hidden>Đổi học sinh</button>
       </div>
     </header>
 
     <main>
-      <section class="hero">
+      <section class="hero" id="lesson-hero" hidden>
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-line"></span> PHIẾU HỌC TẬP TƯƠNG TÁC</div>
-          <h1>Chuẩn bị xây dựng<br><span>trang web</span></h1>
-          <p class="hero-description">Khám phá cách một website được hình thành — từ nhu cầu người dùng đến bố cục và màu sắc.</p>
+          <h1 id="hero-title">Chuẩn bị xây dựng<br><span>trang web</span></h1>
+          <p class="hero-description" id="hero-description">Khám phá cách một website được hình thành — từ nhu cầu người dùng đến bố cục và màu sắc.</p>
           <div class="hero-meta">
-            <span><span class="meta-icon">◷</span> 45 phút</span>
+            <span><span class="meta-icon">◷</span> <span id="hero-duration">45 phút</span></span>
             <span><span class="meta-icon">◎</span> Cá nhân &amp; nhóm</span>
             <span><span class="meta-icon">✳</span> Tin học 12</span>
           </div>
@@ -70,6 +70,13 @@
             <span>Lớp</span>
             <input id="student-class" name="class" maxlength="20" placeholder="Ví dụ: 12A1" required>
           </label>
+          <label class="field field-lesson">
+            <span>Chọn bài học</span>
+            <select id="lesson-choice" name="lesson">
+              <option value="website">Chuẩn bị xây dựng trang web</option>
+              <option value="form">Tạo biểu mẫu HTML</option>
+            </select>
+          </label>
           <button class="button button-primary attendance-submit" type="submit">Vào bài học <span aria-hidden="true">→</span></button>
         </form>
         <p class="privacy-note"><span aria-hidden="true">▣</span> Thông tin điểm danh và bài nộp được gửi vào bảng tính riêng của giáo viên.</p>
@@ -79,10 +86,11 @@
       <section class="lesson-area" id="lesson-area" hidden>
         <div class="student-strip">
           <div class="student-avatar" id="student-initials">HS</div>
-          <div><span class="student-caption">HỌC SINH ĐANG HỌC</span><strong id="student-greeting"></strong></div>
+          <div><span class="student-caption" id="active-lesson-name"></span><strong id="student-greeting"></strong></div>
           <div class="lesson-progress"><div class="progress-label"><span>TIẾN ĐỘ BÀI HỌC</span><strong id="progress-value">0%</strong></div><div class="progress-track"><span id="progress-bar"></span></div></div>
         </div>
 
+        <div id="website-lesson-content" data-lesson-content="website">
         <nav class="lesson-nav" aria-label="Các phần của bài học">
           <a href="#warmup"><span>01</span> Khởi động</a>
           <a href="#discovery"><span>02</span> Khám phá</a>
@@ -190,7 +198,7 @@
             <div><p class="section-kicker">HOẠT ĐỘNG NHÓM · 10 PHÚT</p><h2>Luyện tập: Website trường mình</h2><p>Cùng phác thảo ý tưởng cho website mới của trường THPT Hà Thành.</p></div>
             <span class="time-chip">10 phút</span>
           </div>
-          <div class="practice-banner"><span class="banner-star">✳</span><div><strong>Thử thách thiết kế</strong><p>Viết mã HTML, CSS và JavaScript cho website trường mình. Trên máy tính, kết quả tự cập nhật; trên điện thoại, nhấn Chạy thử để xem bài làm.</p></div></div>
+          <div class="practice-banner"><span class="banner-star">✳</span><div><strong>Thử thách thiết kế</strong><p>Viết mã HTML, CSS và JavaScript cho website trường mình. Bản xem trước tự cập nhật khi em chỉnh sửa; trên điện thoại, nhấn Chạy thử để xem kết quả ngay.</p></div></div>
           <div class="practice-grid">
             <label class="compact-field"><span>Tên website</span><input data-answer="schoolName" placeholder="Tên gọi ngắn gọn, dễ nhớ"></label>
             <label class="compact-field"><span>Slogan</span><input data-answer="schoolSlogan" placeholder="Thông điệp chính của website"></label>
@@ -199,39 +207,199 @@
             <label class="compact-field"><span>Body gồm</span><textarea data-answer="schoolBody" rows="2" placeholder="Tin tức, lịch học, hoạt động..."></textarea></label>
             <label class="compact-field"><span>Footer gồm</span><textarea data-answer="schoolFooter" rows="2" placeholder="Địa chỉ, liên hệ, liên kết..."></textarea></label>
           </div>
-          <section class="live-coding" aria-labelledby="coding-title">
-            <div class="coding-heading">
-              <div><p class="section-kicker">THỰC HÀNH CODE TRỰC TIẾP</p><h3 id="coding-title">Tự tay tạo website</h3></div>
-              <span class="live-preview-label"><span class="live-dot"></span> XEM TRƯỚC TRỰC TIẾP</span>
+        </section>
+        </div>
+
+        <div id="form-lesson-content" data-lesson-content="form" hidden>
+          <section class="activity-card" id="form-knowledge">
+            <div class="activity-heading">
+              <div class="section-icon icon-blue">01</div>
+              <div><p class="section-kicker">ĐỌC NHANH · 5 PHÚT</p><h2>Kiến thức cần biết</h2><p>Nắm các thành phần cốt lõi trước khi tự tạo biểu mẫu.</p></div>
+              <span class="time-chip">5 mục</span>
             </div>
-            <p class="coding-instructions">Sửa mã mẫu bên dưới. Viết HTML cho nội dung, CSS trong thẻ <code>&lt;style&gt;</code> để trang trí, và JavaScript trong thẻ <code>&lt;script&gt;</code> để thêm tương tác. Máy tính tự cập nhật bản xem trước; điện thoại có nút Chạy thử riêng.</p>
-            <div class="coding-workspace">
-              <div class="code-panel">
-                <div class="code-toolbar"><span class="code-language"><span class="code-language-dot"></span> HTML · CSS · JS</span><span id="code-character-count">0 / 5.000 ký tự</span><button class="button button-copy-code" id="copy-code" type="button">⧉ Sao chép</button><button class="button button-run-code" id="run-code" type="button">▶ Chạy thử</button></div>
-                <div class="code-editor-shell">
-                  <pre class="code-line-numbers" id="code-line-numbers" aria-hidden="true"></pre>
-                  <pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre>
-                  <textarea id="website-code" data-answer="schoolContent" rows="20" maxlength="5000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Mã HTML, CSS và JavaScript của website" wrap="soft"></textarea>
+            <div class="knowledge-list">
+              <details class="knowledge-card" open>
+                <summary><span class="knowledge-index">01</span><span><strong>Khái niệm biểu mẫu HTML</strong><small>Thu thập thông tin và lựa chọn của người dùng</small></span></summary>
+                <div class="knowledge-body">
+                  <p>HTML Form là khu vực chứa các trường để người dùng nhập hoặc chọn dữ liệu. Biểu mẫu thường dùng để đăng ký tài khoản, tuyển sinh, khảo sát, đăng nhập hoặc đăng ký hoạt động.</p>
+                  <p class="syntax-line">Cú pháp: <code>&lt;form&gt;...các trường nhập...&lt;/form&gt;</code></p>
+                  <div class="form-result-preview"><strong>Đăng ký câu lạc bộ</strong><span>Họ tên　[____________]</span><span>Email　 [____________]</span></div>
                 </div>
-                <div class="code-editor-hint"><kbd>Tab</kbd> để thụt lề <span>·</span> Sửa mã rồi nhấn <strong>Chạy thử</strong> để cập nhật kết quả</div>
-              </div>
-              <div class="preview-panel">
-                <div class="preview-toolbar"><span><i></i><i></i><i></i></span><strong>KẾT QUẢ WEBSITE</strong><span class="preview-live"><span></span> LIVE</span></div>
-                <iframe id="website-preview" title="Xem trước website do học sinh viết" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
-              </div>
+              </details>
+              <details class="knowledge-card">
+                <summary><span class="knowledge-index">02</span><span><strong>Cấu trúc cơ bản của Form</strong><small>form, action, method, label, input và button</small></span></summary>
+                <div class="knowledge-body">
+                  <p><code>action</code> chỉ nơi nhận dữ liệu; <code>method</code> chọn cách gửi (thường là <code>get</code> hoặc <code>post</code>). <code>label</code> đặt tên dễ hiểu cho trường, <code>input</code> nhận dữ liệu và <code>button</code> tạo nút thao tác.</p>
+                  <pre class="knowledge-code"><code>&lt;form action="/dang-ky" method="post"&gt;
+  &lt;label for="student-name"&gt;Họ tên&lt;/label&gt;
+  &lt;input id="student-name" name="name" type="text" required&gt;
+  &lt;button type="submit"&gt;Gửi đăng ký&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                  <ol class="line-explanations">
+                    <li><code>form</code> bao quanh dữ liệu; <code>action</code> và <code>method</code> mô tả cách gửi.</li>
+                    <li><code>for</code> của <code>label</code> trùng với <code>id</code> để gắn nhãn đúng trường.</li>
+                    <li><code>name</code> là tên dữ liệu; <code>required</code> yêu cầu nhập trước khi gửi.</li>
+                    <li>Nút <code>submit</code> gửi biểu mẫu; bản ví dụ chỉ minh họa cấu trúc.</li>
+                  </ol>
+                  <div class="form-result-preview"><strong>Họ tên</strong><span>[ Nhập họ tên của em ]</span><button type="button" disabled>Gửi đăng ký</button></div>
+                </div>
+              </details>
+              <details class="knowledge-card">
+                <summary><span class="knowledge-index">03</span><span><strong>Các loại Input thường dùng</strong><small>Chọn type phù hợp với từng dữ liệu</small></span></summary>
+                <div class="knowledge-body">
+                  <div class="knowledge-table-wrap"><table class="knowledge-table"><thead><tr><th>type</th><th>Công dụng</th><th>Ví dụ hiển thị</th></tr></thead><tbody>
+                    <tr><td><code>text</code></td><td>Nhập văn bản ngắn</td><td>Họ tên</td></tr>
+                    <tr><td><code>password</code></td><td>Nhập mật khẩu, ký tự được che</td><td>Mật khẩu</td></tr>
+                    <tr><td><code>email</code></td><td>Nhập địa chỉ email</td><td>name@example.com</td></tr>
+                    <tr><td><code>number</code></td><td>Nhập số</td><td>Tuổi: 16</td></tr>
+                    <tr><td><code>date</code></td><td>Chọn ngày</td><td>Ngày sinh</td></tr>
+                    <tr><td><code>tel</code></td><td>Nhập số điện thoại</td><td>09...</td></tr>
+                    <tr><td><code>radio</code></td><td>Chọn một phương án trong cùng nhóm</td><td>○ Lớp 12A1</td></tr>
+                    <tr><td><code>checkbox</code></td><td>Chọn một hoặc nhiều phương án</td><td>☐ Âm nhạc</td></tr>
+                    <tr><td><code>file</code></td><td>Chọn tệp từ thiết bị</td><td>Chọn tệp...</td></tr>
+                  </tbody></table></div>
+                  <p class="syntax-line">Ví dụ: <code>&lt;input type="email" name="email" placeholder="name@example.com"&gt;</code></p>
+                </div>
+              </details>
+              <details class="knowledge-card">
+                <summary><span class="knowledge-index">04</span><span><strong>Các thẻ biểu mẫu khác</strong><small>Danh sách chọn, nội dung nhiều dòng và nút</small></span></summary>
+                <div class="knowledge-body">
+                  <ul class="knowledge-points">
+                    <li><code>&lt;select&gt;</code> chứa danh sách; mỗi lựa chọn là một <code>&lt;option&gt;</code>.</li>
+                    <li><code>&lt;textarea&gt;</code> phù hợp với câu trả lời dài hoặc nhiều dòng.</li>
+                    <li><code>&lt;button type="submit"&gt;</code> gửi; <code>&lt;button type="reset"&gt;</code> đưa trường về giá trị ban đầu.</li>
+                  </ul>
+                  <pre class="knowledge-code"><code>&lt;select name="club"&gt;
+  &lt;option value="art"&gt;Mỹ thuật&lt;/option&gt;
+&lt;/select&gt;
+&lt;textarea name="reason"&gt;&lt;/textarea&gt;
+&lt;button type="reset"&gt;Nhập lại&lt;/button&gt;</code></pre>
+                  <div class="form-result-preview"><label>Câu lạc bộ　<select disabled><option>Mỹ thuật</option></select></label><label>Lý do　<textarea rows="2" placeholder="Viết câu trả lời..." disabled></textarea></label></div>
+                </div>
+              </details>
+              <details class="knowledge-card">
+                <summary><span class="knowledge-index">05</span><span><strong>Thuộc tính quan trọng</strong><small>Định danh, gợi ý, bắt buộc và giá trị gửi đi</small></span></summary>
+                <div class="knowledge-body">
+                  <div class="knowledge-table-wrap"><table class="knowledge-table"><thead><tr><th>Thuộc tính</th><th>Ý nghĩa</th><th>Ví dụ</th></tr></thead><tbody>
+                    <tr><td><code>name</code></td><td>Tên trường dữ liệu khi gửi</td><td><code>name="email"</code></td></tr>
+                    <tr><td><code>id</code></td><td>Mã định danh duy nhất, thường kết nối với label</td><td><code>id="user-email"</code></td></tr>
+                    <tr><td><code>placeholder</code></td><td>Gợi ý bên trong trường nhập</td><td><code>placeholder="Nhập email"</code></td></tr>
+                    <tr><td><code>required</code></td><td>Không cho gửi nếu chưa nhập/chọn</td><td><code>required</code></td></tr>
+                    <tr><td><code>value</code></td><td>Giá trị gửi đi hoặc giá trị ban đầu</td><td><code>value="12A1"</code></td></tr>
+                  </tbody></table></div>
+                  <pre class="knowledge-code"><code>&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" name="email" type="email"
+       placeholder="Nhập email" required&gt;</code></pre>
+                </div>
+              </details>
             </div>
-            <p class="code-editor-status" id="code-editor-status" aria-live="polite">Đang hiển thị trang mẫu. Hãy bắt đầu chỉnh sửa mã.</p>
           </section>
 
-          <div class="lesson-footer">
-            <p><span class="save-indicator" id="save-indicator"></span><span id="save-label">Bài làm chỉ được gửi sau khi em nộp bài</span></p>
-            <button class="button button-primary" id="finish-lesson" type="button">Nộp bài <span aria-hidden="true">✓</span></button>
+          <nav class="lesson-nav form-lesson-nav" aria-label="Các phần của bài HTML Form">
+            <a href="#form-knowledge"><span>01</span> Kiến thức</a>
+            <a href="#form-warmup"><span>02</span> Khởi động</a>
+            <a href="#form-discovery"><span>03</span> Khám phá</a>
+            <a href="#form-practice"><span>04</span> Luyện tập</a>
+            <a href="#form-quiz"><span>05</span> Kiểm tra</a>
+          </nav>
+
+          <section class="activity-card form-activity" id="form-warmup" data-form-activity="warmup">
+            <div class="activity-heading">
+              <div class="section-icon icon-orange">02</div>
+              <div><p class="section-kicker">CÁ NHÂN · 3 CÂU</p><h2>Khởi động: Biểu mẫu quanh em</h2><p>Kết nối kiến thức với những lần em đã điền biểu mẫu.</p></div>
+              <span class="activity-state" data-activity-status="warmup">Chưa hoàn thành</span>
+            </div>
+            <div class="question-grid form-question-grid">
+              <label class="question-card"><span class="question-number">CÂU 1 / 3</span><strong>Em từng gặp biểu mẫu nào trên website hoặc ứng dụng?</strong><textarea data-answer="formPurpose" rows="3" placeholder="Ví dụ: đăng ký tài khoản, khảo sát..."></textarea></label>
+              <label class="question-card"><span class="question-number">CÂU 2 / 3</span><strong>Biểu mẫu đó cần thu thập những thông tin nào?</strong><textarea data-answer="formFields" rows="3" placeholder="Họ tên, email, lựa chọn..."></textarea></label>
+              <label class="question-card"><span class="question-number">CÂU 3 / 3</span><strong>Thông tin nào nên bắt buộc? Vì sao?</strong><textarea data-answer="formValidation" rows="3" placeholder="Nêu một trường bắt buộc và lý do..."></textarea></label>
+            </div>
+          </section>
+
+          <section class="activity-card form-activity" id="form-discovery" data-form-activity="discovery">
+            <div class="activity-heading">
+              <div class="section-icon icon-blue">03</div>
+              <div><p class="section-kicker">KHÁM PHÁ · 4 CÂU</p><h2>Khám phá các thành phần HTML Form</h2><p>Đọc ví dụ, nhận diện thẻ và thuộc tính dùng trong biểu mẫu.</p></div>
+              <span class="activity-state" data-activity-status="discovery">Chưa hoàn thành</span>
+            </div>
+            <div class="question-list form-question-list">
+              <label class="question-row"><span>01</span><strong>Biểu mẫu đăng ký câu lạc bộ cần thu thập dữ liệu gì? Nêu ít nhất hai trường.</strong><textarea data-answer="formDiscovery1" rows="2" placeholder="Nêu các trường cần thiết..."></textarea></label>
+              <label class="question-row"><span>02</span><strong>Thẻ HTML nào bao quanh các trường nhập liệu của một biểu mẫu?</strong><input data-answer="formDiscovery2" placeholder="Tên thẻ HTML..."></label>
+              <label class="question-row"><span>03</span><strong>Chọn <code>type</code> nào để trình duyệt nhận biết và kiểm tra định dạng email?</strong><input data-answer="formDiscovery5" placeholder="Giá trị type..."></label>
+              <label class="question-row"><span>04</span><strong>Khi nào nên dùng <code>&lt;select&gt;</code> thay cho <code>&lt;textarea&gt;</code>?</strong><textarea data-answer="formDiscovery7" rows="2" placeholder="So sánh danh sách chọn và câu trả lời nhiều dòng..."></textarea></label>
+            </div>
+          </section>
+
+          <section class="activity-card form-activity" id="form-practice" data-form-activity="practice">
+            <div class="activity-heading">
+              <div class="section-icon icon-green">04</div>
+              <div><p class="section-kicker">LUYỆN TẬP · 4 CÂU</p><h2>Thiết kế biểu mẫu đăng ký</h2><p>Vận dụng kiến thức để chọn thẻ và thuộc tính phù hợp.</p></div>
+              <span class="activity-state" data-activity-status="practice">Chưa hoàn thành</span>
+            </div>
+            <div class="practice-grid form-practice-grid">
+              <label class="compact-field"><span>CÂU 1 · Học sinh nhập địa chỉ email: chọn type phù hợp</span><select data-answer="formPractice1"><option value="">Chọn đáp án</option><option value="email">email</option><option value="text">text</option><option value="file">file</option></select></label>
+              <label class="compact-field"><span>CÂU 2 · Muốn ngăn gửi khi chưa nhập họ tên, dùng thuộc tính nào?</span><select data-answer="formPractice2"><option value="">Chọn đáp án</option><option value="required">required</option><option value="placeholder">placeholder</option><option value="value">value</option></select></label>
+              <label class="compact-field"><span>CÂU 3 · Muốn học sinh chọn một câu lạc bộ từ danh sách có sẵn, dùng thẻ nào?</span><select data-answer="formPractice3"><option value="">Chọn đáp án</option><option value="select">select và option</option><option value="textarea">textarea</option><option value="password">input password</option></select></label>
+              <label class="compact-field full-field"><span>CÂU 4 · Viết một dòng input số điện thoại, có name và gợi ý nhập</span><input data-answer="formPractice5" placeholder='Ví dụ: <input type="tel" ...>'></label>
+            </div>
+          </section>
+
+          <section class="activity-card form-activity" id="form-quiz" data-form-activity="quiz">
+            <div class="activity-heading">
+              <div class="section-icon icon-purple">05</div>
+              <div><p class="section-kicker">ĐÁNH GIÁ CUỐI BÀI · 5 CÂU</p><h2>Kiểm tra kiến thức – HTML Form</h2><p>Mỗi câu có một đáp án đúng, mỗi câu 2 điểm. Chọn đáp án, xem lại bài rồi nộp để nhận kết quả và giải thích.</p></div>
+              <span class="activity-state" data-activity-status="quiz">Chưa hoàn thành</span>
+            </div>
+            <div class="quiz-panel" id="form-quiz-panel">
+              <div class="quiz-toolbar">
+                <div><span class="question-number" id="quiz-current-label">CÂU 1 / 5</span><strong id="quiz-answered-count">Đã trả lời 0 / 5</strong></div>
+                <div class="quiz-progress" role="progressbar" aria-label="Tiến độ bài kiểm tra" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="quiz-progress-bar"></span></div>
+              </div>
+              <div id="quiz-question-container" class="quiz-question-container"></div>
+              <nav class="quiz-question-nav" id="quiz-question-nav" aria-label="Chuyển câu hỏi"></nav>
+              <div class="quiz-actions">
+                <button class="button button-outline" id="quiz-previous" type="button">← Câu trước</button>
+                <button class="button button-outline" id="quiz-next" type="button">Câu tiếp →</button>
+                <button class="button button-primary" id="quiz-submit" type="button" disabled>Nộp bài kiểm tra</button>
+              </div>
+              <p class="quiz-status" id="quiz-status" role="status" aria-live="polite">Hãy trả lời đủ 5 câu để nộp bài.</p>
+              <section class="quiz-result" id="quiz-result" aria-live="polite" hidden></section>
+            </div>
+          </section>
+        </div>
+
+        <section class="live-coding" aria-labelledby="coding-title">
+          <div class="coding-heading">
+            <div><p class="section-kicker">THỰC HÀNH CODE TRỰC TIẾP</p><h3 id="coding-title">Tự tay tạo website</h3></div>
+            <span class="live-preview-label"><span class="live-dot"></span> XEM TRƯỚC TRỰC TIẾP</span>
           </div>
+          <p class="coding-instructions" id="coding-instructions">Sửa mã mẫu bên dưới. Viết HTML cho nội dung, CSS trong thẻ <code>&lt;style&gt;</code> để trang trí, và JavaScript trong thẻ <code>&lt;script&gt;</code> để thêm tương tác. Máy tính tự cập nhật bản xem trước; điện thoại có nút Chạy thử riêng.</p>
+          <div class="coding-workspace">
+            <div class="code-panel">
+              <div class="code-toolbar"><span class="code-language"><span class="code-language-dot"></span> HTML · CSS · JS</span><span id="code-character-count">0 / 5.000 ký tự</span><button class="button button-copy-code" id="copy-code" type="button">⧉ Sao chép</button><button class="button button-run-code" id="run-code" type="button">▶ Chạy thử</button></div>
+              <div class="code-editor-shell">
+                <pre class="code-line-numbers" id="code-line-numbers" aria-hidden="true"></pre>
+                <pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre>
+                <textarea id="website-code" data-answer="schoolContent" rows="20" maxlength="5000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Mã HTML, CSS và JavaScript của website" wrap="soft"></textarea>
+              </div>
+              <div class="code-editor-hint"><kbd>Tab</kbd> để thụt lề <span>·</span> Kết quả tự cập nhật khi sửa mã; nhấn <strong>Chạy thử</strong> để cập nhật ngay</div>
+            </div>
+            <div class="preview-panel">
+              <div class="preview-toolbar"><span><i></i><i></i><i></i></span><strong id="preview-title">KẾT QUẢ WEBSITE</strong><span class="preview-live"><span></span> LIVE</span></div>
+              <iframe id="website-preview" title="Xem trước bài thực hành HTML" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+            </div>
+          </div>
+          <p class="code-editor-status" id="code-editor-status" aria-live="polite">Đang hiển thị trang mẫu. Hãy bắt đầu chỉnh sửa mã.</p>
         </section>
+
+        <div class="lesson-footer">
+          <p><span class="save-indicator" id="save-indicator"></span><span id="save-label">Bài làm chỉ được gửi sau khi em nộp bài</span></p>
+          <button class="button button-primary" id="finish-lesson" type="button">Nộp bài <span aria-hidden="true">✓</span></button>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer"><span>THPT HÀ THÀNH</span><span>TIN HỌC 12 <i>·</i> BÀI 23</span><span>HỌC ĐỂ SÁNG TẠO</span></footer>
-    <script src="app.js?v=3"></script>
+    <footer class="site-footer"><span>THPT HÀ THÀNH</span><span>TIN HỌC 12 <i>·</i> HTML &amp; WEBSITE</span><span>HỌC ĐỂ SÁNG TẠO</span></footer>
+    <script src="app.js?v=8"></script>
   </body>
 </html>
